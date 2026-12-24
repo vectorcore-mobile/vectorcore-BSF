@@ -84,3 +84,8 @@ on a management address.
 
 Needs Go 1.26. `make test` runs gofmt, vet and the tests; `make fuzz` the fuzz tests. Behaviour
 follows 3GPP Release 17; the versions are in [docs/specs.md](docs/specs.md).
+
+## Licence
+
+Apache License 2.0, see [LICENSE](LICENSE). The code derived from KimTel-Core-BSF is used with its
+author's permission, see [NOTICE](NOTICE).
