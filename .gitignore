@@ -1,0 +1,6 @@
+temp/
+bin/
+*.pcap
+.env
+CLAUDE.md
+HANDOFF.md

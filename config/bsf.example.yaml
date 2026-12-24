@@ -1,0 +1,67 @@
+# VectorCore BSF configuration. Values here are examples; replace them.
+# Unless it says "read at start only", a setting is put in use when the file is
+# saved through the API or re-read (SIGHUP).
+
+log:                       # file and recent: read at start only
+  level: info              # debug, info, warn, error
+  file: /var/log/vectorcore/bsf.log   # "" for none
+  recent: 200              # records kept in memory for the API, 1-1000
+
+shutdown_timeout: 5s       # read at start only
+
+# Ub: the phones (TS 24.109). They come over plain HTTP, port 80.
+ub:
+  listen: 0.0.0.0:80       # read at start only
+  # The BSF's names in DNS (TS 23.003 16.2), made by the phone from its SIM: from the IMSI, and
+  # from the private identity of an ISIM. A phone that uses another name is told the first.
+  names:
+    - bsf.mnc001.mcc001.pub.3gppnetwork.org
+    - bsf.ims.mnc001.mcc001.pub.3gppnetwork.org
+  allowed_sources: [192.0.2.0/24]   # the phones' address ranges, of every APN they may use; others get 403
+  key_lifetime: 24h        # then the phone logs in again; a lifeTime from the HSS goes before it
+  challenge_lifetime: 2m   # how long a phone may take to answer
+  # Logins started per minute. Each costs the HSS a login vector, before the phone has proved anything. Over it: 429.
+  limits:
+    per_user: 6            # for one private identity
+    per_address: 30        # from one address
+    total: 600
+  max_body_bytes: 4096     # largest request body
+  read_timeout: 10s        # read at start only
+  idle_timeout: 60s        # read at start only
+
+# Zh: the HSS (TS 29.109 4.2). Its realm is diameter.destination_realm. Read at start only.
+zh:
+  destination_host: ""     # the HSS's Diameter identity; "" lets the DRA route by realm
+  answer_timeout: 5s
+
+# Zn: the application servers that check phones with the keys (TS 29.109 5.2), such as the TAS for XCAP.
+zn:
+  send_impi: true          # tell them the user's private identity
+  # Only these get keys, each only for the names given here. None: nobody gets a key.
+  nafs:
+    - origin_host: tas01.ims.example.net   # its Diameter identity
+      names: [xcap.ims.mnc001.mcc001.pub.3gppnetwork.org]   # the names phones call it by
+
+# The connections for Zh and Zn: a DRA, or the HSS itself. Read at start only.
+diameter:
+  local_fqdn: bsf.epc.example.net
+  local_realm: epc.example.net
+  destination_realm: epc.example.net  # where the HSS is
+  policy: backup           # backup: first peer that works; round_robin: share
+  peers:                   # the BSF connects out to each
+    - {name: dra01, fqdn: dra01.epc.example.net, address: "192.0.2.35:3868", transport: tcp}  # tcp or sctp
+    - {name: dra02, fqdn: dra02.epc.example.net, address: "192.0.2.36:3868", transport: tcp}
+  dial_timeout: 5s
+  capability_timeout: 10s
+  disconnect_timeout: 2s
+  reconnect_interval: 30s  # RFC 6733 12 recommends 30s
+  watchdog_interval: 10s   # RFC 3539 3.4.1: default 30s, at least 6s
+  max_message_bytes: 65536
+  queue_length: 1000
+
+api:
+  # Health, status, logs, settings and /metrics. There is no login: keep it on a
+  # management address. Read at start only; not changeable through the API.
+  listen: 127.0.0.1:8086
+  read_timeout: 10s
+  idle_timeout: 60s

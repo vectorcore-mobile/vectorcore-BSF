@@ -1,0 +1,13 @@
+VectorCore BSF
+
+This product contains code derived from KimTel-Core-BSF
+(https://github.com/itskimffs/KimTel-Core-BSF, commit 2116635) by itskimffs,
+used with the author's written permission: the bootstrapping server (Ub),
+the Zh and Zn interfaces, the GBA key derivation, HTTP Digest AKA and the
+user security settings. The packages internal/bsf, internal/digest,
+internal/gba, internal/guss and internal/zh name their source files and the
+changes in ORIGIN.md.
+
+The packages internal/config, internal/diameter, internal/logs and
+internal/mgmt come from VectorCore TAS and VectorCore IMS (see their
+ORIGIN.md).

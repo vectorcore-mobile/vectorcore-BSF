@@ -1,0 +1,2 @@
+go test fuzz v1
+[]byte("<g:guss A:0=\"\"><g:ussList><g:uss id=\"0\"type=\"0\"><A:0 A00=\"\"/></g:uss></g:ussList></g:guss>")
