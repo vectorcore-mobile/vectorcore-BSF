@@ -34,7 +34,7 @@ func TestConfigRefuses(t *testing.T) {
 		{"key_lifetime: 24h", "key_lifetime: 0s", "ub.key_lifetime"},
 		{"per_user: 6", "per_user: 0", "ub.limits"},
 		{"send_impi: true", "send_impi:", "zn.send_impi"},
-		{"origin_host: tas01.ims.example.net", `origin_host: ""`, "zn.nafs[0].origin_host"},
+		{"origin_host: tas.ims.example.net", `origin_host: ""`, "zn.nafs[0].origin_host"},
 		{"names: [xcap.ims.mnc001.mcc001.pub.3gppnetwork.org]", "names: []", "zn.nafs[0].names"},
 		{"answer_timeout: 5s", "answer_timeout: 0s", "zh: "},
 		{"transport: tcp}  #", "transport: udp}  #", "diameter: "},

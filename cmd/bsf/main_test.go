@@ -145,7 +145,7 @@ func TestRun(t *testing.T) {
 	defer cancel()
 	id := gba.NAFID(naf, gba.UaHTTPDigest)
 	a, err := dra.Request(rctx, codec.NewRequest(310, 16777220).Add(codec.NewString(codec.CodeSessionID, 0, must, "naf;1"),
-		diameter.VendorSpecific(16777220), codec.NewString(codec.CodeOriginHost, 0, must, "tas01.ims.example.net"),
+		diameter.VendorSpecific(16777220), codec.NewString(codec.CodeOriginHost, 0, must, "tas.ims.example.net"),
 		codec.NewString(codec.CodeOriginRealm, 0, must, "ims.example.net"), codec.NewString(codec.CodeDestinationRealm, 0, must, "epc.example.net"),
 		codec.NewString(401, gpp, must, btid), codec.NewOctetString(402, gpp, must, id)).Build())
 	if err != nil {

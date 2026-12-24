@@ -39,7 +39,7 @@ zn:
   send_impi: true          # tell them the user's private identity
   # Only these get keys, each only for the names given here. None: nobody gets a key.
   nafs:
-    - origin_host: tas01.ims.example.net   # its Diameter identity
+    - origin_host: tas.ims.example.net   # its Diameter identity
       names: [xcap.ims.mnc001.mcc001.pub.3gppnetwork.org]   # the names phones call it by
 
 # The connections for Zh and Zn: a DRA, or the HSS itself. Read at start only.
